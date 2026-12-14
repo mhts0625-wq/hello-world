@@ -1,0 +1,61 @@
+/* General appearance of the page */
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    color: #eff7ff;
+    background: radial-gradient(ellipse at center, #193a60, #080f24 70%);
+    padding: 24px;
+}
+main { width: 100%; max-width: 620px; }
+.label {
+    color: #96c9e8;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin: 0 0 16px;
+}
+h1 {
+    font-size: clamp(36px, 7vw, 64px);
+    margin: 0;
+    letter-spacing: -2px;
+}
+.hint { color: #b4c9df; font-size: 15px; margin: 12px 0 28px; }
+button { font: inherit; cursor: pointer; }
+/* CSS animation: the planet makes one revolution every 18 seconds. */
+#planet {
+    display: block;
+    width: min(230px, 60vw);
+    margin: 0 auto;
+    padding: 0;
+    background: none;
+    border: none;
+    border-radius: 50%;
+    filter: drop-shadow(0 0 25px #409ee580);
+    transition: filter .3s;
+}
+#planet:hover { filter: drop-shadow(0 0 35px #60d9ffbb); }
+#planet svg { display: block; width: 100%; animation: rotation 18s linear infinite; }
+@keyframes rotation {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+#message { margin: 26px 0 20px; min-height: 26px; color: #a6edcc; font-size: 18px; }
+#music {
+    color: #ecf7ff;
+    background: #163451;
+    border: 1px solid #5984a6;
+    border-radius: 24px;
+    padding: 11px 24px;
+}
+#music:hover { background: #245075; }
+button:focus-visible { outline: 3px solid #a6edcc; outline-offset: 5px; }
+footer { color: #879fb8; font-size: 11px; letter-spacing: 2px; margin-top: 38px; }
+@media (prefers-reduced-motion: reduce) {
+    #planet svg { animation: none; }
+}

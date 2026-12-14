@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello, World!</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <main>
+        <p class="label">A LITTLE MESSAGE FROM EARTH</p>
+        <h1>Hello, World!</h1>
+        <p class="hint">Click the planet to receive a message.</p>
+
+        <!-- The planet is a simple original vector illustration. -->
+        <button id="planet" aria-label="Receive a message from Earth">
+            <svg viewBox="0 0 240 240" role="img" aria-label="Blue and green planet Earth">
+                <defs>
+                    <radialGradient id="ocean" cx="32%" cy="24%" r="78%">
+                        <stop offset="0%" stop-color="#60d9ff"/>
+                        <stop offset="65%" stop-color="#2088d1"/>
+                        <stop offset="100%" stop-color="#164388"/>
+                    </radialGradient>
+                    <clipPath id="globe"><circle cx="120" cy="120" r="112"/></clipPath>
+                </defs>
+                <circle cx="120" cy="120" r="112" fill="url(#ocean)"/>
+                <g clip-path="url(#globe)" fill="#7ce0a5">
+                    <path d="M19 65 38 43 65 37 86 48 100 46 108 60 89 75 80 93 59 95 49 115 31 106 22 87Z"/>
+                    <path d="M64 115 88 123 104 140 99 160 86 177 74 200 63 186 66 164 55 140Z"/>
+                    <path d="M122 38 143 27 172 40 194 37 216 55 231 82 215 93 192 85 177 104 154 96 146 77 126 81 111 65Z"/>
+                    <path d="M133 92 158 103 171 124 163 142 151 164 135 154 128 133 116 112Z"/>
+                    <path d="M182 152 205 143 226 157 231 176 211 190 187 183 177 167Z"/>
+                    <path d="M25 213 Q85 193 132 210 T221 210 L241 241 H0Z" fill="#d6f6f6"/>
+                </g>
+                <circle cx="120" cy="120" r="112" fill="none" stroke="#a5edff" stroke-width="2"/>
+            </svg>
+        </button>
+
+        <p id="message" aria-live="polite">Waiting for a signal...</p>
+        <button id="music" type="button" aria-pressed="false">Play music</button>
+        <audio id="audio" src="melody.wav" loop preload="metadata"></audio>
+    </main>
+    <footer>HTML / CSS / JavaScript</footer>
+</body>
+</html>
